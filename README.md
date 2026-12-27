@@ -1,41 +1,40 @@
-# YSM Motion Workbench · 动作工作台
+# 帧匣 · Framecase Free
 
-**在 Blockbench 里改动作，用同一机位看改前和改后。** 中文 Skill + 11 个本地 MCP 工具，附原创示例和逐帧判定图。先跑示例，不需要打开 Minecraft。
+**在同一个机位，看清一招到底从哪帧开始不对。** 帧匣是一套面向 Blockbench 与 YSM 创作者的离线动作查看器、中文 Skill 和 12 个本地 MCP 工具。
 
-[**下载 v1.0.0 完整包**](https://github.com/ssssdie/ysm-motion-workbench/releases/download/v1.0.0/ysm-motion-workbench-v1.0.0.zip)　·　[看 8 秒动作对比](https://github.com/ssssdie/ysm-motion-workbench/releases/download/v1.0.0/rook-motion.mp4)　·　[使用许可](LICENSE.txt)
+[**下载免费版 v1.3.0**](https://github.com/ssssdie/ysm-motion-workbench/releases/download/v1.3.0/Framecase-Free-v1.3.0.zip)　·　[版本说明](https://github.com/ssssdie/ysm-motion-workbench/releases/tag/v1.3.0)　·　[使用许可](LICENSE.txt)
 
-![同一锤击在落地前三帧的姿势对比](rook.png)
+解压完整包，双击 **打开帧匣.html**。用浏览器就能旋转模型、放慢动作、拖动时间轴、点击复审标记。示例不需要登录、安装 Python 或启动游戏。
 
-两版锤击都长 1.2 秒，都在第 32 帧落地。左侧把右臂约 81° 的转动挤进最后一帧，右侧在第 29 帧就已经沉肩送锤。只看落点，很难找出这三帧里的区别。
+![同机位的两版落锤，第三列为第 29 帧](rook.png)
 
-## 能查什么
+### 先看第 29 帧
 
-- **改稿前后**：读已导出的源包，也能接入 Blockbench 活动稿，比较还没保存的改动。
-- **动作节奏**：定位突然折返、短促跳变、同起同停和循环接缝。先原速看意图，再慢放定位，改完回到原速看接续。
-- **接触与站位**：跟踪脚底、握点和武器端点。按自定义规则，比较攻击窗内外的角色箱、玩家箱和攻击区。
-- **玩家动作**：用中文查询源包已有的行走、跳跃、举盾等动作，不附带游戏原版动作库。
+两版都在 F32 落锤。看第三列，上排还在举锤，下排已经沉肩前倾。右臂约 81° 的转动被上排挤进了最后一帧。
 
-![第 32 帧的碰撞箱与自定义攻击区](hitbox.png)
+1. 选「同帧对照」，切换正面和侧面，看两版重心移动的差别。
+2. 选「落锤 · 僵硬稿」，点 F31–32 标记，逐帧检查接触前后。
+3. 选「判定范围」，在 F32 将玩家右移 0.9 格，观察相交结果如何变化。
 
-灰色是姿势剪影，红色是本帧激活的攻击区，薄荷绿是玩家箱。相交结果依据作者填写的规则，不是服务器伤害判定。
+![按作者自定义规则绘制的正前方攻击示意](hitbox.png)
 
-## 三步看效果
+判定来自模型作者填写的规则，不能替代服务器结算。动作页不保存最近目录；自行导出的 HTML 包含所选模型和贴图，请按素材权限保管。
 
-1. 在 [Releases](https://github.com/ssssdie/ysm-motion-workbench/releases/tag/v1.0.0) 下载 **`ysm-motion-workbench-v1.0.0.zip`**。完整代码、Skill 和示例都在这个附件里，请不要选 GitHub 自动生成的 Source code 压缩包。
-2. 解压后，若要安装 Skill，先把整个 `ysm-motion-workbench` 文件夹放入用户主目录的 `.agents/skills/`。只用 MCP 则放在任意固定目录。安装 Python 3.12，在解压出的工作台文件夹中打开 PowerShell。
-3. 运行以下命令，查看 `rook-demo` 里的 `compare.png`、`hitbox.png` 和 `dodge.png`。
+### 用自己的模型
+
+下载 Release 内的 **Framecase-Free-v1.3.0.zip**，不要选 GitHub 自动打包的 Source code。仓库首页只存放说明和示例图，完整安装包包含脚本和 Skill。按包内 README 准备 Python 3.12 和依赖，在工具目录用 PowerShell 运行：
 
 ```powershell
-py -3.12 -m venv .venv
 $py = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $py -m pip install -r requirements.txt
-& $py -I -B -X utf8 quickstart.py demo
+& $py -I -B -X utf8 quickstart.py studio --model rook --out .\framecase
 ```
 
-包内 README 另有客户端配置和 YSM 工具箱 Web 定帧说明。默认只读模型目录；`--live` 额外只读编辑器当前稿，`--blockbench` 才会接入含写权限的原生工具。离线预览主要面向 YSM spec 2、单张 PNG、逐面 UV 方块和数值线性动画。
+把 `--root` 指向自己的模型库，`--model` 换成库内的源目录名或 ZIP 文件名。主要支持未加密的 YSM spec 2、单张 PNG、逐面 UV 方块和数值线性动作。
 
-## 授权
+可选联动 Blockbench，比较尚未保存的修改。制作新模型或动作时，Skill 会先调用助手已有的生图工具核看参考，无法生成时会先提醒；单纯复审不触发生图。帧匣本身不提供生成模型或额度。
 
-允许个人学习和非商用修改，**禁止二次分发原版和改版**。推荐给朋友请直接分享本仓库链接。详见 [LICENSE.txt](LICENSE.txt)。
+### 使用许可
 
-非官方辅助工具，不捆绑 Blockbench、YSM 工具箱或 Minecraft 游戏资源。
+仅供个人学习、非商用创作和修改。禁止商业接单、转售及二次分发原版或改版。推荐时请分享此仓库链接。[完整许可](LICENSE.txt)
+
+独立非官方辅助工具，不捆绑 Blockbench、第三方工具箱或游戏资源。
